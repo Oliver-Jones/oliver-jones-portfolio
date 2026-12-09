@@ -944,6 +944,7 @@ function initSEO(data) {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": data.name,
+        "alternateName": "Oliver Jones Rajkumar",
         "jobTitle": data.title,
         "url": url,
         "image": url + "resources/hero/headshot.jpg",
