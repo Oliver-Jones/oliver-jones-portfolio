@@ -367,6 +367,13 @@ const PORTFOLIO_DATA = {
         "readTime": 15,
         "summary": "What a decade of real-world projects taught me about development, delivery, and growth — from writing code to understanding business, communication, and scalability.",
         "url": "https://oliverjones-blog.hashnode.dev/10-things-i-wish-i-knew-when-i-started-my-salesforce-career"
+      },
+      {
+        "title": "The More You Teach, The More You Grow",
+        "date": "Dec 2026",
+        "readTime": 10,
+        "summary": "How a senior developer's daily code reviews shaped my approach to development, and why teaching others deepens your own knowledge, communication, and confidence.",
+        "url": "https://oliverjones-blog.hashnode.dev/the-more-you-teach-the-more-you-grow"
       }
     ]
   },
