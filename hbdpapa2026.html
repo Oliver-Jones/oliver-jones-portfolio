@@ -173,25 +173,40 @@
   audio.loop = true;
   let playing = false;
 
-  audio.addEventListener('ended', () => {
-    playing = false;
-    musicBtn.classList.remove('playing');
-    musicBtn.textContent = '🎵';
-  });
-
-  musicBtn.addEventListener('click', () => {
-    if (!playing) {
+  function startMusic() {
+    if (playing) return;
+    audio.play().then(() => {
       playing = true;
       musicBtn.classList.add('playing');
       musicBtn.textContent = '🔇';
-      audio.play();
-    } else {
-      playing = false;
-      musicBtn.classList.remove('playing');
-      musicBtn.textContent = '🎵';
-      audio.pause();
-      audio.currentTime = 0;
-    }
+    }).catch(() => {});
+  }
+
+  function stopMusic() {
+    playing = false;
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent = '🎵';
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  // Try autoplay immediately; if blocked, play on first interaction
+  startMusic();
+  ['click', 'scroll', 'touchstart', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, function autoplay() {
+      startMusic();
+      ['click', 'scroll', 'touchstart', 'keydown'].forEach(e =>
+        document.removeEventListener(e, autoplay)
+      );
+    }, { once: false });
+  });
+
+  audio.addEventListener('ended', () => stopMusic());
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (playing) stopMusic();
+    else startMusic();
   });
 </script>
 </body>
