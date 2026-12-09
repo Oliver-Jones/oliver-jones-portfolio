@@ -954,39 +954,39 @@ function initSEO(data) {
             "@type": "Organization",
             "name": data.employer || ""
         },
-        "knowsAbout": skillItems
+        "knowsAbout": skillItems,
+        "hasCredential": data.certifications ? data.certifications.map(c => ({
+            "@type": "EducationalOccupationalCredential",
+            "name": c.name,
+            "credentialCategory": "Professional Certification",
+            "recognizedBy": { "@type": "Organization", "name": c.issuer || "" }
+        })) : []
     };
 
     const el = document.getElementById('jsonLd');
     if (el) el.textContent = JSON.stringify(jsonLd);
 
     if (data.testimonials && data.testimonials.length) {
-        const reviewLd = {
+        const recommendationLd = data.testimonials.map(t => ({
             "@context": "https://schema.org",
-            "@type": "Person",
-            "name": data.name,
-            "url": url,
-            "hasCredential": data.certifications ? data.certifications.map(c => ({
-                "@type": "EducationalOccupationalCredential",
-                "name": c.name,
-                "credentialCategory": "Professional Certification",
-                "recognizedBy": { "@type": "Organization", "name": c.issuer || "" }
-            })) : [],
-            "knowsAbout": skillItems,
-            "review": data.testimonials.map(t => ({
-                "@type": "Review",
-                "author": {
-                    "@type": "Person",
-                    "name": t.name
-                },
-                "reviewBody": t.quote
-            }))
-        };
+            "@type": "Recommendation",
+            "category": "Professional Endorsement",
+            "about": {
+                "@type": "Person",
+                "name": data.name,
+                "url": url
+            },
+            "author": {
+                "@type": "Person",
+                "name": t.name
+            },
+            "text": t.quote
+        }));
 
-        const reviewEl = document.createElement('script');
-        reviewEl.type = 'application/ld+json';
-        reviewEl.textContent = JSON.stringify(reviewLd);
-        document.head.appendChild(reviewEl);
+        const recEl = document.createElement('script');
+        recEl.type = 'application/ld+json';
+        recEl.textContent = JSON.stringify(recommendationLd);
+        document.head.appendChild(recEl);
     }
 
     const breadcrumbLd = {
