@@ -118,7 +118,7 @@
     <h2>My favourite kind of beautiful</h2>
     <p class="intro">If I could wrap up all the little things that make you special, I would put them in a pink box, tie it with a ribbon, and give it to you every single day.</p>
     <div class="photo-frame">
-      <img src="resources/hero/meandpapa.jpg" alt="A favourite photo of us">
+      <img src="resources/hbdpapa2026/meandpapa.jpg" alt="A favourite photo of us">
     </div>
   </section>
 
@@ -167,60 +167,30 @@
     container.appendChild(heart);
   }
 
-  // Music-box style Happy Birthday melody via Web Audio API
+  // Happy Birthday tune from audio file
   const musicBtn = document.getElementById('musicBtn');
-  let audioCtx, playing = false, stopFlag = false;
+  const audio = new Audio('resources/hbdpapa2026/hbdtune.mp3');
+  audio.loop = true;
+  let playing = false;
 
-  // Happy Birthday notes: [frequency, duration in beats]
-  const melody = [
-    [262,0.75],[262,0.25],[294,1],[262,1],[349,1],[330,2],
-    [262,0.75],[262,0.25],[294,1],[262,1],[392,1],[349,2],
-    [262,0.75],[262,0.25],[523,1],[440,1],[349,1],[330,1],[294,2],
-    [466,0.75],[466,0.25],[440,1],[349,1],[392,1],[349,2]
-  ];
-
-  function playMelody() {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    stopFlag = false;
-    const tempo = 0.38;
-    let time = audioCtx.currentTime + 0.05;
-
-    melody.forEach(([freq, dur]) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.25, time);
-      gain.gain.exponentialRampToValueAtTime(0.01, time + dur * tempo - 0.05);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(time);
-      osc.stop(time + dur * tempo);
-      time += dur * tempo;
-    });
-
-    setTimeout(() => {
-      if (!stopFlag) {
-        playing = false;
-        musicBtn.classList.remove('playing');
-        musicBtn.textContent = '🎵';
-        audioCtx.close();
-      }
-    }, time * 1000);
-  }
+  audio.addEventListener('ended', () => {
+    playing = false;
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent = '🎵';
+  });
 
   musicBtn.addEventListener('click', () => {
     if (!playing) {
       playing = true;
       musicBtn.classList.add('playing');
       musicBtn.textContent = '🔇';
-      playMelody();
+      audio.play();
     } else {
       playing = false;
-      stopFlag = true;
       musicBtn.classList.remove('playing');
       musicBtn.textContent = '🎵';
-      if (audioCtx) audioCtx.close();
+      audio.pause();
+      audio.currentTime = 0;
     }
   });
 </script>
