@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /secret.html
+Disallow: /hbdpapa2026.html
 
 Sitemap: https://oliverjones.dev/sitemap.xml
