@@ -84,6 +84,16 @@
   .finale p { font-size: 1.2rem; line-height: 1.8; }
   .paw { font-size: 28px; letter-spacing: 8px; margin-top: 20px; }
   footer { text-align: center; padding: 20px; color: #b87991; font: 12px Arial,sans-serif; letter-spacing: .08em; }
+  .music-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 10;
+    width: 56px; height: 56px; border-radius: 50%; border: 2px solid #f3b4ca;
+    background: #ffffffcc; backdrop-filter: blur(8px); cursor: pointer;
+    font-size: 24px; display: grid; place-items: center;
+    box-shadow: 0 8px 25px #c96c8b30; transition: transform .2s, box-shadow .2s;
+  }
+  .music-btn:hover { transform: scale(1.1); box-shadow: 0 10px 30px #c96c8b50; }
+  .music-btn.playing { animation: pulse-btn 1.4s infinite; }
+  @keyframes pulse-btn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   @media (max-width: 700px) {
     .reasons { grid-template-columns: 1fr; }
     .photo-placeholder { min-height: 280px; }
@@ -141,6 +151,7 @@
     <div class="paw">🐾 💗 🐾</div>
   </section>
 </main>
+<button class="music-btn" id="musicBtn" aria-label="Play happy birthday music">🎵</button>
 <footer>MADE WITH A WHOLE LOT OF LOVE · FOR PAPA</footer>
 <script>
   const container = document.getElementById('hearts');
@@ -155,6 +166,63 @@
     heart.style.animationDelay = (-Math.random() * 20) + 's';
     container.appendChild(heart);
   }
+
+  // Music-box style Happy Birthday melody via Web Audio API
+  const musicBtn = document.getElementById('musicBtn');
+  let audioCtx, playing = false, stopFlag = false;
+
+  // Happy Birthday notes: [frequency, duration in beats]
+  const melody = [
+    [262,0.75],[262,0.25],[294,1],[262,1],[349,1],[330,2],
+    [262,0.75],[262,0.25],[294,1],[262,1],[392,1],[349,2],
+    [262,0.75],[262,0.25],[523,1],[440,1],[349,1],[330,1],[294,2],
+    [466,0.75],[466,0.25],[440,1],[349,1],[392,1],[349,2]
+  ];
+
+  function playMelody() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    stopFlag = false;
+    const tempo = 0.38;
+    let time = audioCtx.currentTime + 0.05;
+
+    melody.forEach(([freq, dur]) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.25, time);
+      gain.gain.exponentialRampToValueAtTime(0.01, time + dur * tempo - 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + dur * tempo);
+      time += dur * tempo;
+    });
+
+    setTimeout(() => {
+      if (!stopFlag) {
+        playing = false;
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '🎵';
+        audioCtx.close();
+      }
+    }, time * 1000);
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (!playing) {
+      playing = true;
+      musicBtn.classList.add('playing');
+      musicBtn.textContent = '🔇';
+      playMelody();
+    } else {
+      playing = false;
+      stopFlag = true;
+      musicBtn.classList.remove('playing');
+      musicBtn.textContent = '🎵';
+      if (audioCtx) audioCtx.close();
+    }
+  });
 </script>
 </body>
 </html>
