@@ -111,7 +111,7 @@ function generateResume(data) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(...COLORS.text);
-        const skillText = group.items.join('  •  ');
+        const skillText = group.items.map(s => s.name).join('  •  ');
         const lines = wrapText(skillText, CONTENT_WIDTH - 4, 9);
         doc.text(lines, MARGIN + 4, y);
         y += lines.length * 3.8 + 4;
