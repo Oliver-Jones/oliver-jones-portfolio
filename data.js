@@ -1,12 +1,12 @@
 const PORTFOLIO_DATA = {
   "siteUrl": "https://oliverjones.dev/",
   "name": "Oliver Jones",
-  "title": "Team Lead | Salesforce Architect",
+  "title": "Principal AI Engineer | Salesforce Architect",
   "employer": "iSight Technology",
   "greeting": "Hello, I'm",
-  "heroSummary": "Salesforce Architect & Team Lead with 10+ years of experience designing and delivering enterprise solutions across AgentForce, ServiceNow, and Public Sector platforms.",
+  "heroSummary": "Principal AI Engineer & Salesforce Architect with 10+ years of experience designing and delivering enterprise solutions across AgentForce, ServiceNow, and Public Sector platforms.",
   "about": [
-    "Dynamic and experienced Salesforce Architect and Team Lead with over 10 years of hands-on experience in designing and implementing Salesforce solutions. I have a proven track record of successfully delivering projects for Public Sector clients and enterprise organizations.",
+    "Dynamic and experienced Principal AI Engineer and Salesforce Architect with over 10 years of hands-on experience in designing and implementing Salesforce solutions. I have a proven track record of successfully delivering projects for Public Sector clients and enterprise organizations.",
     "I specialize in building scalable Salesforce architectures using Apex, Lightning Web Components, OmniStudio, AgentForce, and ServiceNow integrations. My focus is on driving business success through thoughtful technical solutions and strong client collaboration."
   ],
   "stats": [
@@ -49,7 +49,7 @@ const PORTFOLIO_DATA = {
   ],
   "experience": [
     {
-      "role": "Team Lead",
+      "role": "Principal AI Engineer",
       "company": "iSight Technology, Tiruchirappalli, Tamil Nadu, India · Hybrid",
       "date": "Apr 2026 — Present",
       "points": [
