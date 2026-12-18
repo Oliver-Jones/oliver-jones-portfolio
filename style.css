@@ -915,6 +915,9 @@ ul {
     object-fit: contain;
     align-self: center;
     margin-bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    padding: 6px;
 }
 
 .cert-icon {
